@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "name": "factor-breaker-bigo",
+  "tracks": [
+    {
+      "name": "main",
+      "description": "Proved deterministic factoring time 2^{O(n^a (log n)^b (log log n)^d)}; score (a,b,d) minimized; fixed baseline (1,0,0).",
+      "category": "math",
+      "mode": "pareto",
+      "promotionMode": "automatic",
+      "direction": "-",
+      "objectives": [
+        {
+          "name": "n_power",
+          "direction": "-"
+        },
+        {
+          "name": "log_power",
+          "direction": "-"
+        },
+        {
+          "name": "loglog_power",
+          "direction": "-"
+        }
+      ],
+      "paretoPolicies": {
+        "scoring": {},
+        "validity": {}
+      },
+      "editablePaths": [
+        "submission"
+      ],
+      "submissionAdmission": {
+        "version": 1,
+        "submissionReferencesEnabled": true
+      },
+      "setupCommand": [
+        "llm-verifier",
+        "intake",
+        "--root",
+        ".",
+        "--out",
+        ".yukon/work/intake.json"
+      ],
+      "benchmarkCommand": [
+        "python",
+        "finalize_score.py"
+      ],
+      "scorePath": ".yukon/score.json",
+      "maxSubmissionBytes": 262144,
+      "runner": {
+        "provider": "github-actions",
+        "workflow": "benchmark.yml",
+        "scoreArtifactName": "benchmark-score",
+        "maxConcurrentWorkflows": 2
+      }
+    }
+  ]
+}
