@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "title": "Fixed baseline: 2^{O(n)} from B0 (k=1)",
+  "title": "Baseline replication with explicit constants",
   "claims": [
     {
       "statement": "One uniform finite-alphabet Mathlib TM2 machine M computes Nat.minFac on every natural input N, with n = length(Computability.encodeNat N), and there are constants K>0 and n0>=16 independent of N and n with T_M(n) <= 2^{K * n^a * (log2 n)^b * (log2 log2 n)^d} for every n >= n0, where (a,b,d) = (1,0,0), i.e. T_M(n) = 2^{O(n)}. Coordinate a (n_power) = 1.",
